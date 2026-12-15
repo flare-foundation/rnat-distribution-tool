@@ -57,7 +57,6 @@ export async function distributeRNat(filePath: string, month: number, showAssign
     amountToDistribute += BigInt(data.amounts[i]);
   }
   if (amountToDistribute + distributed > assigned) {
-    // console.log(`Amount to distribute: ${amountToDistribute}, distributed: ${distributed}, assigned: ${assigned}`);
     throw new Error("Amount to distribute exceeds amount assigned for a given month.");
   }
 
@@ -66,7 +65,6 @@ export async function distributeRNat(filePath: string, month: number, showAssign
 
   const batchSize = 50; // gas usage is at most 25k per address; 50 in batch is safe
   console.log(`Distributing rewards for project ${projectName} for month ${month}:`);
-  // await sleepms(10000); // wait for 10 seconds
   for (let i = 0; i < data.addresses.length; i += batchSize) {
     const addressesBatch = data.addresses.slice(i, i + batchSize);
     const amountsBatch = data.amounts.slice(i, i + batchSize);
